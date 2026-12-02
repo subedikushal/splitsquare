@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [{ "path": "/api/cron/recurring", "schedule": "10 0 * * *" }],
+  "redirects": [
+    {
+      "source": "/:path((?!api/cron).*)",
+      "has": [{ "type": "host", "value": "even-steven-tau.vercel.app" }],
+      "destination": "https://split-square.vercel.app/:path",
+      "permanent": true
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --surface-2: #f0efec;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6c6b66;
+  --line: #e6e5df;
+  --axis: #c3c2b7;
+  --grid: #ecebe6;
+  /* Money in / money out. Teal-green and vermilion instead of pure green and red, so the pair still
+     differs for red-green colour-blind eyes (validated: CVD ΔE 11, text contrast ≥ 5:1 on the tints).
+     *-mark is for chart fills and dots; *-ink is for text. */
+  --income-mark: #0f9a80;
+  --expense-mark: #d9472f;
+  --income-ink: #0a6e5c;
+  --expense-ink: #b3341d;
+  --income-soft: color-mix(in srgb, var(--income-mark) 14%, var(--surface));
+  --expense-soft: color-mix(in srgb, var(--expense-mark) 14%, var(--surface));
+  --good: var(--income-ink);
+  --bad: var(--expense-ink);
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --ghost: #b9b8b0;
+  --ring: rgba(11, 11, 11, 0.1);
+}
+/* Dark theme. The inline script in app/layout.tsx sets data-theme before first paint, from the saved
+   choice or, when the choice is System, from the device setting. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0d0d;
+  --surface: #1a1a19;
+  --surface-2: #242422;
+  --ink: #f0efec;
+  --ink-2: #c3c2b7;
+  --muted: #9c9a93;
+  --line: #2c2c2a;
+  --axis: #383835;
+  --grid: #262624;
+  --income-mark: #1f9f81;
+  --expense-mark: #e3583f;
+  --income-ink: #4cc7a5;
+  --expense-ink: #f47b62;
+  --income-soft: color-mix(in srgb, var(--income-mark) 20%, var(--surface));
+  --expense-soft: color-mix(in srgb, var(--expense-mark) 20%, var(--surface));
+  --good: var(--income-ink);
+  --bad: var(--expense-ink);
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --ghost: #5a5955;
+  --ring: rgba(255, 255, 255, 0.1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-good: var(--good);
+  --color-income: var(--income-ink);
+  --color-expense: var(--expense-ink);
+  --color-bad: var(--bad);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+@utility btn {
+  @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition active:scale-[0.98] disabled:opacity-50;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl bg-surface p-4 ring-1 ring-[var(--ring)];
+  }
+  .btn-primary {
+    @apply btn bg-ink text-bg;
+  }
+  .btn-ghost {
+    @apply btn bg-surface-2 text-ink;
+  }
+  .input {
+    @apply h-12 w-full rounded-xl bg-surface-2 px-4 text-[16px] text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-ink/20;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink-2;
+  }
+  .eyebrow {
+    @apply text-[12px] font-medium tracking-wide text-muted uppercase;
+  }
+  .seg {
+    @apply flex rounded-full bg-surface-2 p-1;
+  }
+  .seg > * {
+    @apply flex-1;
+  }
+  .seg-item {
+    @apply flex h-9 cursor-pointer items-center justify-center rounded-full text-[14px] font-medium text-ink-2 transition;
+  }
+  .seg input:checked + .seg-item,
+  .seg-item[aria-current="page"],
+  .seg-item[aria-selected="true"] {
+    @apply bg-surface text-ink shadow-sm ring-1 ring-[var(--ring)];
+  }
+  /* The entry-type switch fills the picked type with its own colour, solid: red for money out, green
+     for money in, ink for a transfer. Text uses the page background, which keeps ≥ 5.6:1 in both themes. */
+  .seg input:checked + .seg-item[data-tone],
+  .seg-item[data-tone][aria-current="page"] {
+    color: var(--bg);
+    box-shadow: none;
+    font-weight: 600;
+  }
+  .seg input:checked + .seg-item[data-tone="expense"],
+  .seg-item[data-tone="expense"][aria-current="page"] {
+    background: var(--expense-ink);
+  }
+  .seg input:checked + .seg-item[data-tone="income"],
+  .seg-item[data-tone="income"][aria-current="page"] {
+    background: var(--income-ink);
+  }
+  .seg input:checked + .seg-item[data-tone="transfer"],
+  .seg-item[data-tone="transfer"][aria-current="page"] {
+    background: var(--ink);
+  }
+}

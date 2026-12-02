@@ -1,0 +1,3 @@
+ALTER TABLE "group_members" ADD COLUMN "pending" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "group_members" ADD COLUMN "invited_by" text;--> statement-breakpoint
+ALTER TABLE "group_members" ADD CONSTRAINT "group_members_invited_by_users_id_fk" FOREIGN KEY ("invited_by") REFERENCES "public"."users"("id") ON DELETE set null ON UPDATE no action;
